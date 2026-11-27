@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-primary: #0F766E;
+  --brand-accent: #F59E0B;
+  --income: #059669;
+  --expense: #E11D48;
+  --bg: #FDFCF7;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --text-muted: #64748B;
+  --border: rgba(15, 23, 42, 0.08);
+  --shadow: 0 1px 2px rgba(15,23,42,0.06), 0 8px 24px -8px rgba(15,23,42,0.12);
+  color-scheme: light;
+}
+.dark {
+  --brand-primary: #14B8A6;
+  --brand-accent: #FBBF24;
+  --income: #34D399;
+  --expense: #FB7185;
+  --bg: #0B1220;
+  --surface: #111C2E;
+  --text: #F1F5F9;
+  --text-muted: #94A3B8;
+  --border: rgba(241, 245, 249, 0.08);
+  --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px -8px rgba(0,0,0,0.6);
+  color-scheme: dark;
+}
+
+html, body, #root { height: 100%; }
+body {
+  @apply bg-bg text-text font-body antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+.font-display { font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', sans-serif; font-weight: 700; }
+/* Noto Sans Bengali: open counters + full conjunct shaping — the clearest Bangla face on Android screens. */
+html[lang='bn'] body { font-family: 'Noto Sans Bengali', Inter, sans-serif; line-height: 1.6; }
+html[lang='bn'] .font-display { font-family: 'Noto Sans Bengali', sans-serif; font-weight: 700; line-height: 1.35; }
+
+/* Amounts must never jitter while they animate. */
+.num, .tabular { font-family: Inter, 'Noto Sans Bengali', sans-serif; font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; }
+/* Bangla digits come from one font (never the Android system fallback), so every ০-৯ has the same shape and weight. */
+html[lang='bn'] .num, html[lang='bn'] .tabular { font-family: 'Noto Sans Bengali', Inter, sans-serif; font-weight: 500; letter-spacing: 0.01em; }
+
+.card { @apply bg-surface rounded-card; box-shadow: var(--shadow); }
+.safe-top { padding-top: calc(1rem + var(--safe-area-inset-top, env(safe-area-inset-top, 0px))); }
+.safe-bottom { padding-bottom: calc(var(--safe-pad-b, 0px) + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
