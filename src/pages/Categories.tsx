@@ -43,10 +43,10 @@ export default function Categories() {
       <div className="space-y-4 px-4">
         <div className="card space-y-3 p-4">
           <div className="text-sm font-medium">{t('categories.add')}</div>
-          <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t('categories.name')} className="h-11 w-full rounded-btn border border-border bg-bg px-3" maxLength={30} />
+          <input value={name} onChange={(e) => setName(e.target.value)} placeholder={t('categories.name')} className="h-11 w-full rounded-btn border border-border bg-field px-3" maxLength={30} />
           <div className="flex items-center gap-2">
             {(['expense', 'income'] as const).map((k) => (
-              <button key={k} type="button" onClick={() => setType(k)} className={`h-9 rounded-btn px-3 text-sm ${type === k ? (k === 'income' ? 'bg-income text-white' : 'bg-expense text-white') : 'bg-bg text-muted'}`}>{t(`type.${k}`)}</button>
+              <button key={k} type="button" onClick={() => setType(k)} className={`h-9 rounded-btn px-3 text-sm ${type === k ? (k === 'income' ? 'bg-income text-on-fill' : 'bg-expense text-on-fill') : 'bg-field text-muted'}`}>{t(`type.${k}`)}</button>
             ))}
             <div className="ml-auto flex gap-1">
               {PALETTE.map((c) => (

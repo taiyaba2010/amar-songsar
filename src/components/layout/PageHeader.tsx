@@ -12,7 +12,7 @@ export function PageHeader({ title, back, right }: { title: string; back?: boole
   const reduced = useReducedMotion();
   return (
     <motion.header
-      className="safe-top sticky top-0 z-20 flex items-center gap-2 bg-bg/90 px-4 pb-3 backdrop-blur"
+      className="safe-top sticky top-0 z-20 flex items-center gap-2 glass-blur bg-[color-mix(in_srgb,var(--bg)_55%,transparent)] px-4 pb-3"
       initial={reduced ? false : { opacity: 0, y: -8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={reduced ? INSTANT : { duration: DURATION.standard, ease: EASE.out }}
@@ -22,7 +22,7 @@ export function PageHeader({ title, back, right }: { title: string; back?: boole
           <ArrowLeft size={22} />
         </button>
       )}
-      <h1 className="font-display flex-1 text-2xl">{title}</h1>
+      <h1 className="font-display theme-text theme-shimmer flex-1 text-2xl">{title}</h1>
       {right}
     </motion.header>
   );

@@ -30,6 +30,8 @@ export interface Settings {
   key: 'app';
   lang: 'bn' | 'en';
   theme: ThemeMode;
+  /** Visual look (colour/glass variable set), see src/styles/themes.ts. */
+  look?: string;
   currency: string;
   autoBackupMode: AutoBackupMode;
   autoBackupEvery: number;
@@ -53,7 +55,8 @@ export interface BackupLog {
 export const DEFAULT_SETTINGS: Settings = {
   key: 'app',
   lang: 'bn',
-  theme: 'system',
+  theme: 'dark',
+  look: 'gold-glass',
   currency: '৳',
   autoBackupMode: 'daily',
   autoBackupEvery: 10,

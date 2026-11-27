@@ -18,12 +18,12 @@ export function BottomNav() {
     const active = isActive(pathname, item.to);
     const Icon = item.icon;
     return (
-      <NavLink key={item.to} to={item.to} className="relative isolate flex h-14 flex-1 flex-col items-center justify-center rounded-btn" aria-current={active ? 'page' : undefined}>
-        {active && <NavIndicator layoutId="bottom-nav-pill" className="mx-1 my-1" />}
+      <NavLink key={item.to} to={item.to} className="relative isolate flex h-[62px] flex-1 flex-col items-center justify-center rounded-btn" aria-current={active ? 'page' : undefined}>
+        {active && <NavIndicator layoutId="bottom-nav-bar" variant="bar" />}
         <motion.span
           animate={reduced ? undefined : active ? { scale: [1, 1.15, 1] } : { scale: 1 }}
           transition={reduced ? INSTANT : { duration: 0.3, ease: EASE.spring }}
-          className={active ? 'text-brand-primary' : 'text-muted'}
+          className={active ? 'text-glow' : 'text-muted'}
         >
           <Icon size={22} strokeWidth={active ? 2.4 : 2} />
         </motion.span>
@@ -32,7 +32,7 @@ export function BottomNav() {
             {active && (
               <motion.span
                 key="label"
-                className="block text-[11px] font-medium text-brand-primary"
+                className="block text-[11px] font-medium text-glow"
                 initial={{ opacity: 0, y: -2 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
@@ -48,11 +48,11 @@ export function BottomNav() {
   };
 
   return (
-    <nav className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface/95 backdrop-blur md:hidden">
-      <div className="mx-auto flex max-w-lg items-center px-2">
+    <nav className="safe-bottom-offset fixed inset-x-3 z-30 md:hidden">
+      <div className="glass glass-blur mx-auto flex max-w-lg items-center rounded-[32px] px-2">
         {left.map(renderItem)}
         <div className="flex w-16 justify-center">
-          <Fab className="-mt-7" />
+          <Fab className="-mt-9" />
         </div>
         {right.map(renderItem)}
       </div>

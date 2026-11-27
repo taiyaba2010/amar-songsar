@@ -8,6 +8,10 @@ const config: Config = {
     extend: {
       colors: {
         brand: { primary: 'var(--brand-primary)', accent: 'var(--brand-accent)' },
+        'on-primary': 'var(--on-primary)',
+        'on-fill': 'var(--on-fill)',
+        field: 'var(--field)',
+        gold: { 1: 'var(--gold-1)', 2: 'var(--gold-2)', 3: 'var(--gold-3)' },
         income: 'var(--income)',
         expense: 'var(--expense)',
         bg: 'var(--bg)',
@@ -23,9 +27,9 @@ const config: Config = {
         num: ['Inter', 'sans-serif'],
       },
       spacing: { unit: '4px' },
-      borderRadius: { card: '16px', btn: '12px', sheet: '24px' },
+      borderRadius: { card: '22px', btn: '14px', sheet: '28px' },
       boxShadow: {
-        soft: '0 1px 2px rgba(15,23,42,0.06), 0 8px 24px -8px rgba(15,23,42,0.12)',
+        soft: 'var(--glass-shadow)',
         'soft-dark': '0 1px 2px rgba(0,0,0,0.4), 0 8px 24px -8px rgba(0,0,0,0.6)',
       },
       transitionDuration: { instant: '100ms', micro: '180ms', standard: '280ms', hero: '360ms' },

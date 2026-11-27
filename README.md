@@ -125,3 +125,24 @@ Keep text contrast ≥ 4.5:1 against `--surface`.
 
 ## Building the APK on Linux ARM64 (how the delivered debug APK was built)
 JDK 17 (Temurin), Android SDK platform 34 + build-tools 34.0.0 with aarch64 aapt2 from lzhiyong/android-sdk-tools, `android.aapt2FromMavenOverride` in `~/.gradle/gradle.properties`, Gradle wrapper 8.7. On a normal x86 PC/Mac just use Android Studio.
+
+## 1.1.0 — liquid-glass themes, in-app updater, new report (2026-11-27)
+
+### Themes
+- Four looks, chosen in Settings → থিম: গোল্ড গ্লাস (default), অরোরা বেগুনি, আইস সায়ান, রোজ কোরাল. Stored in the local settings (`settings.look`).
+- Each look is a CSS-variable set in `src/styles/globals.css` keyed by `<html data-theme="…">` (light block + `.dark` block); `src/styles/themes.ts` lists them (label, status-bar colour, PDF colours). Components only use the variables and the theme classes (`glass`, `btn-theme`, `fab-theme`, `theme-text`, …). New look = one more variable pair + one `LOOKS` entry.
+- Dark is the default; the old `system` setting maps to dark. Light mode is the same look on a light tinted background.
+
+### In-app updater
+- Native plugin `android-resources/AppUpdaterPlugin.java` (copied into `android/app/src/main/java/...` by `apply-android.sh`), JS in `src/update/`.
+- On launch (and on resume at most every 6 h, plus Settings → আপডেট দেখুন) the app reads `https://pub-1b3ab2dd31cd4a128e2ab2008c51d329.r2.dev/amarsongsar/latest.json`:
+  `{ versionCode, versionName, apkUrl, sha256, size, notes, notesEn, publishedAt }`.
+- If `versionCode` is higher than the installed one, a Bengali glass dialog offers the update; the APK is downloaded to the app cache, its SHA-256 checked, and handed to the Android installer (FileProvider). The first time, Android asks for "Install unknown apps" permission (explained in Bengali first). The user always taps Install.
+- Permission added: `REQUEST_INSTALL_PACKAGES`.
+
+### Releasing
+`scripts/release.sh` builds, signs, uploads `amarsongsar/AmarSongsar-<ver>.apk` to R2, verifies the public file's SHA-256, then publishes `amarsongsar/latest.json` and deletes older APKs under the prefix. Bump `versionCode`/`versionName` in `android/app/build.gradle` first. Secrets come from outside the repo: `AMAR_KEYSTORE_PROPS` (keystore properties file), `CF_ACCOUNT_ID`, `CF_API_TOKEN`. Never commit keystores or tokens.
+
+### Reports
+- PDF (`src/export/pdf.ts`): dark header with app icon and accent stripe, three summary cards, one rounded box per transaction with category icon, repeated column header on every page, category expense cards with progress bars, footer with date and page x / y. Bangla text is shaped by the WebView onto canvas.
+- Excel (`src/export/xlsx.ts`, ExcelJS): summary on top, styled header, borders, alternating rows, green/red amounts as real numbers; sheets `report`, `by-category`, `data`.

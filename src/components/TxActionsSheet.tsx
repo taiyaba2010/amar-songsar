@@ -55,13 +55,13 @@ export function TxActionsSheet() {
     <BottomSheet open={tx !== null} onClose={close} title={t('tx.actionsTitle')} onExitComplete={onExitComplete}>
       {current && (
         <div className="space-y-3">
-          <div className="rounded-card bg-bg px-3">
+          <div className="rounded-card bg-field px-3">
             <TxRow tx={current} category={cats.get(current.categoryId)} />
           </div>
-          <motion.button {...item(0)} type="button" onClick={edit} className="flex h-14 w-full items-center gap-3 rounded-btn bg-brand-primary px-4 text-base font-medium text-white active:scale-[0.98]">
+          <motion.button {...item(0)} type="button" onClick={edit} className="flex h-14 w-full items-center gap-3 rounded-btn btn-theme px-4 text-base font-semibold text-on-primary active:scale-[0.98]">
             <Pencil size={20} /> {t('common.edit')}
           </motion.button>
-          <motion.button {...item(1)} type="button" onClick={() => void remove()} className="flex h-14 w-full items-center gap-3 rounded-btn px-4 text-base font-medium text-white active:scale-[0.98]" style={{ backgroundColor: 'var(--expense)' }}>
+          <motion.button {...item(1)} type="button" onClick={() => void remove()} className="flex h-14 w-full items-center gap-3 rounded-btn px-4 text-base font-medium text-on-fill active:scale-[0.98]" style={{ backgroundColor: 'var(--expense)' }}>
             <Trash2 size={20} /> {t('common.delete')}
           </motion.button>
           <motion.button {...item(2)} type="button" onClick={close} className="h-12 w-full rounded-btn border border-border text-muted">

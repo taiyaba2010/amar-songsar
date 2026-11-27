@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { AddTransactionSheet } from '@/pages/AddTransaction';
 import { TxActionsSheet } from '@/components/TxActionsSheet';
 import { Toaster } from '@/components/ui/Toaster';
+import { UpdateDialog } from '@/components/UpdateDialog';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useSettings } from '@/stores/settings';
 import { AnimatedRoutes } from './AnimatedRoutes';
@@ -22,10 +23,11 @@ export function AppShell() {
 
   return (
     <LayoutGroup>
-      <div className="flex h-full bg-bg">
+      <div className="aura relative flex h-full">
+        {!reduced && <div className="aura-drift" aria-hidden />}
         <Sidebar />
         <motion.main
-          className="relative h-full flex-1 pb-[calc(72px+env(safe-area-inset-bottom))] md:pb-0"
+          className="relative z-[1] h-full flex-1 pb-[calc(96px+env(safe-area-inset-bottom))] md:pb-0"
           animate={{ opacity: langFading ? 0 : 1 }}
           transition={{ duration: reduced ? 0 : 0.1 }}
         >
@@ -38,6 +40,7 @@ export function AppShell() {
       <TxActionsSheet />
       <Toaster />
       <RestoreOverlay />
+      <UpdateDialog />
     </LayoutGroup>
   );
 }

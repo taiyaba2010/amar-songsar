@@ -62,7 +62,7 @@ export default function Reports() {
       const { buildPdf, buildReportData, buildXlsx, exportFileName, saveExport, shareToWhatsApp } = await import('@/export');
       const data = buildReportData(scoped, cats, range, label);
       const ext = kind === 'xlsx' ? 'xlsx' : 'pdf';
-      const blob = ext === 'pdf' ? await buildPdf(data, lang, t, currency) : buildXlsx(data, lang, t, currency);
+      const blob = ext === 'pdf' ? await buildPdf(data, lang, t, currency) : await buildXlsx(data, lang, t, currency);
       const fileName = exportFileName('report', range, ext);
       if (kind === 'share') {
         const text = t('export.shareText', { from: date(range.from), to: date(range.to), income: money(tot.income), expense: money(tot.expense), net: money(tot.net) });
@@ -94,11 +94,11 @@ export default function Reports() {
           <div className="grid grid-cols-2 gap-3">
             <label className="text-sm text-muted">
               {t('common.from')}
-              <input type="date" value={custom.from} max={custom.to} onChange={(e) => setCustom((c) => ({ ...c, from: e.target.value }))} className="num mt-1 h-11 w-full rounded-btn border border-border bg-surface px-3 text-text" />
+              <input type="date" value={custom.from} max={custom.to} onChange={(e) => setCustom((c) => ({ ...c, from: e.target.value }))} className="num mt-1 h-11 w-full rounded-btn border border-border bg-field px-3 text-text" />
             </label>
             <label className="text-sm text-muted">
               {t('common.to')}
-              <input type="date" value={custom.to} min={custom.from} onChange={(e) => setCustom((c) => ({ ...c, to: e.target.value }))} className="num mt-1 h-11 w-full rounded-btn border border-border bg-surface px-3 text-text" />
+              <input type="date" value={custom.to} min={custom.from} onChange={(e) => setCustom((c) => ({ ...c, to: e.target.value }))} className="num mt-1 h-11 w-full rounded-btn border border-border bg-field px-3 text-text" />
             </label>
           </div>
         )}
@@ -108,7 +108,7 @@ export default function Reports() {
             [
               ['reports.totalIncome', tot.income, 'text-income'],
               ['reports.totalExpense', tot.expense, 'text-expense'],
-              ['reports.net', tot.net, 'text-text'],
+              ['reports.net', tot.net, 'theme-text'],
             ] as const
           ).map(([k, v, c]) => (
             <Card key={k} className="p-3">
@@ -121,9 +121,9 @@ export default function Reports() {
 
         <div className="flex items-center justify-between">
           <div className="text-sm font-medium">{date(range.from)} – {date(range.to)}</div>
-          <div className="flex rounded-btn bg-surface p-1 shadow-soft">
-            <button type="button" aria-label={t('reports.chart')} onClick={() => setView('chart')} className={`flex h-8 w-9 items-center justify-center rounded-[10px] ${view === 'chart' ? 'bg-brand-primary text-white' : 'text-muted'}`}><BarChart3 size={16} /></button>
-            <button type="button" aria-label={t('reports.table')} onClick={() => setView('table')} className={`flex h-8 w-9 items-center justify-center rounded-[10px] ${view === 'table' ? 'bg-brand-primary text-white' : 'text-muted'}`}><Table2 size={16} /></button>
+          <div className="flex rounded-btn bg-field p-1">
+            <button type="button" aria-label={t('reports.chart')} onClick={() => setView('chart')} className={`flex h-8 w-9 items-center justify-center rounded-[10px] ${view === 'chart' ? 'btn-theme text-on-primary' : 'text-muted'}`}><BarChart3 size={16} /></button>
+            <button type="button" aria-label={t('reports.table')} onClick={() => setView('table')} className={`flex h-8 w-9 items-center justify-center rounded-[10px] ${view === 'table' ? 'btn-theme text-on-primary' : 'text-muted'}`}><Table2 size={16} /></button>
           </div>
         </div>
 
@@ -144,7 +144,7 @@ export default function Reports() {
             ) : (
               <motion.div key="table" layoutId={reduced ? undefined : 'report-surface'} className="card overflow-hidden" transition={reduced ? INSTANT : { duration: DURATION.standard, ease: EASE.out }} exit={{ opacity: 0 }}>
                 <table className="w-full text-sm">
-                  <thead className="bg-bg text-left text-xs text-muted">
+                  <thead className="bg-field text-left text-xs text-muted">
                     <tr><th className="p-3">{t('reports.date')}</th><th className="p-3">{t('add.category')}</th><th className="p-3 text-right">{t('add.amount')}</th></tr>
                   </thead>
                   <tbody>

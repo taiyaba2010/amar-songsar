@@ -30,7 +30,7 @@ export function MorphButton({ state, onClick, children, className, disabled, typ
         disabled={disabled || state !== 'idle'}
         aria-busy={state === 'loading'}
         className={cn(
-          'relative flex h-12 items-center justify-center overflow-hidden bg-brand-primary font-medium text-white disabled:opacity-90',
+          'relative flex h-12 items-center justify-center overflow-hidden btn-theme font-semibold text-on-primary disabled:opacity-90',
           compact ? 'w-12 rounded-full' : 'w-full rounded-btn',
           className,
         )}

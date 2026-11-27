@@ -6,10 +6,10 @@ const config: CapacitorConfig = {
   webDir: 'dist',
   android: {
     allowMixedContent: false,
-    backgroundColor: '#FDFCF7',
+    backgroundColor: '#070707',
   },
   plugins: {
-    SafeArea: { enabled: true, customColorsForSystemBars: true, statusBarColor: '#00000000', statusBarContent: 'dark', navigationBarColor: '#00000000', navigationBarContent: 'dark', offset: 0 },
+    SafeArea: { enabled: true, customColorsForSystemBars: true, statusBarColor: '#00000000', statusBarContent: 'light', navigationBarColor: '#00000000', navigationBarContent: 'light', offset: 0 },
   },
 };
 

@@ -18,6 +18,8 @@ export function SwipeRow({ children, onDelete, onEdit, onTap, deleteLabel, editL
   const x = useMotionValue(0);
   const delOpacity = useTransform(x, [-120, -30, 0], [1, 0.4, 0]);
   const editOpacity = useTransform(x, [0, 30, 100], [0, 0.4, 1]);
+  // Glass shows through at rest; the row turns opaque only while it slides over the action buttons.
+  const rowBg = useTransform(x, (v) => (v === 0 ? 'transparent' : 'var(--surface)'));
 
   const onDragEnd = (_: PointerEvent | MouseEvent | TouchEvent, info: PanInfo): void => {
     if (info.offset.x <= DELETE_AT) {
@@ -32,11 +34,11 @@ export function SwipeRow({ children, onDelete, onEdit, onTap, deleteLabel, editL
 
   return (
     <div className="relative overflow-hidden">
-      <motion.button type="button" aria-label={deleteLabel} onClick={onDelete} style={{ opacity: delOpacity }} className="absolute inset-y-0 right-0 flex w-28 items-center justify-end bg-expense pr-5 text-white">
+      <motion.button type="button" aria-label={deleteLabel} onClick={onDelete} style={{ opacity: delOpacity }} className="absolute inset-y-0 right-0 flex w-28 items-center justify-end bg-expense pr-5 text-on-fill">
         <Trash2 size={20} />
       </motion.button>
-      <motion.button type="button" aria-label={editLabel} onClick={onEdit} style={{ opacity: editOpacity }} className="absolute inset-y-0 left-0 flex w-28 items-center justify-start pl-5 text-white" >
-        <span className="absolute inset-0 bg-brand-primary" />
+      <motion.button type="button" aria-label={editLabel} onClick={onEdit} style={{ opacity: editOpacity }} className="absolute inset-y-0 left-0 flex w-28 items-center justify-start pl-5 text-on-primary" >
+        <span className="btn-theme absolute inset-0" />
         <Pencil size={20} className="relative" />
       </motion.button>
       <motion.div
@@ -44,14 +46,14 @@ export function SwipeRow({ children, onDelete, onEdit, onTap, deleteLabel, editL
         dragDirectionLock
         dragConstraints={{ left: 0, right: 0 }}
         dragElastic={reduced ? 0.4 : { left: 0.9, right: 0.6 }}
-        style={{ x }}
+        style={{ x, backgroundColor: rowBg }}
         onDragEnd={onDragEnd}
         // onTap only fires when the pointer didn't drag, so swipe and tap never collide.
         onTap={onTap}
         role="button"
         tabIndex={0}
         onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onTap()}
-        className="relative cursor-pointer bg-surface px-4 touch-pan-y active:bg-bg"
+        className="relative cursor-pointer px-4 touch-pan-y active:bg-field"
       >
         {children}
       </motion.div>

@@ -52,10 +52,10 @@ export default function Dashboard() {
 
       <StaggerList stagger={STAGGER.dashboardCards} delay={reduced ? 0 : 0.08} className="grid grid-cols-2 gap-3">
         <StaggerItem y={16} className="col-span-2">
-          <Card className="bg-brand-primary text-white" style={{ backgroundColor: 'var(--brand-primary)' }}>
-            <div className="text-sm opacity-80">{t('dashboard.balance')}</div>
+          <Card className="glass-hero p-5">
+            <div className="text-sm text-muted">{t('dashboard.balance')}</div>
             {/* HERO: the balance counts up — the one number that matters most. */}
-            <CountUp value={all.net} format={fmt} className="mt-1 block text-3xl font-bold" replayKey={replayKey} />
+            <CountUp value={all.net} format={fmt} className="theme-text theme-shimmer mt-1 block text-4xl font-bold" replayKey={replayKey} />
           </Card>
         </StaggerItem>
         <StaggerItem y={16}>
@@ -95,7 +95,7 @@ export default function Dashboard() {
       <Card className="mt-3">
         <div className="mb-1 flex items-center justify-between">
           <div className="text-sm font-medium">{t('dashboard.recent')}</div>
-          <Link to="/transactions" className="text-sm text-brand-primary">{t('dashboard.seeAll')}</Link>
+          <Link to="/transactions" className="text-sm font-medium text-brand-primary">{t('dashboard.seeAll')}</Link>
         </div>
         {recent.length === 0 ? (
           <p className="py-6 text-center text-sm text-muted">{t('dashboard.empty')}</p>

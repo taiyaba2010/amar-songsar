@@ -25,7 +25,7 @@ export function BottomSheet({ open, onClose, title, children, onExitComplete }: 
             </Dialog.Overlay>
             <Dialog.Content asChild forceMount aria-describedby={undefined}>
               <motion.div
-                className="safe-bottom fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-sheet bg-surface p-5 shadow-soft outline-none"
+                className="safe-bottom fixed inset-x-0 bottom-0 z-50 mx-auto max-h-[92vh] w-full max-w-lg overflow-y-auto glass glass-blur glass-solid rounded-b-none rounded-t-sheet border-b-0 p-5 outline-none"
                 style={{ ['--safe-pad-b' as string]: '20px' }}
                 initial={{ y: '100%' }}
                 animate={{ y: 0, transition: reduced ? INSTANT : { duration: 0.32, ease: EASE.out } }}

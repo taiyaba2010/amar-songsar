@@ -30,7 +30,7 @@ function ToastView({ toast }: { toast: Toast }) {
     <motion.div
       layout={!reduced}
       role={isError ? 'alert' : 'status'}
-      className="pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-card bg-slate-900 px-4 py-3 text-white shadow-soft dark:bg-slate-100 dark:text-slate-900"
+      className="pointer-events-auto flex w-full max-w-md items-center gap-3 glass glass-blur glass-solid rounded-card px-4 py-3 text-text"
       initial={reduced ? false : { y: 16, opacity: 0 }}
       animate={
         reduced

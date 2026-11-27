@@ -28,9 +28,9 @@ export function Fab({ className }: { className?: string }) {
       aria-label={t('nav.add')}
       animate={controls}
       onClick={() => void press()}
-      className={cn('flex h-14 w-14 items-center justify-center rounded-full bg-brand-accent text-slate-900 shadow-soft', className)}
+      className={cn('fab-theme flex h-[60px] w-[60px] items-center justify-center rounded-full', className)}
     >
-      <Plus size={28} strokeWidth={2.5} />
+      <Plus size={30} strokeWidth={2.6} />
     </motion.button>
   );
 }

@@ -13,7 +13,7 @@ const decodeBase64Utf8 = (b64: string): string => {
 /** Opens the system picker and returns the validated backup (not yet applied). */
 export async function pickBackupFile(): Promise<ValidationResult | null> {
   if (IS_NATIVE) {
-    const res = await FilePicker.pickFiles({ types: ['application/json', 'text/plain', 'application/octet-stream'], limit: 1, readData: true });
+    const res = await FilePicker.pickFiles({ types: ['application/json', 'text/json', 'text/plain', 'application/octet-stream', '*/*'], limit: 1, readData: true });
     const file = res.files[0];
     if (!file?.data) return null;
     return validateBackup(decodeBase64Utf8(file.data));

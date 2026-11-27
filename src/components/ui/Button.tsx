@@ -7,11 +7,11 @@ import { cn } from '@/lib/utils';
 const buttonVariants = cva('inline-flex items-center justify-center gap-2 rounded-btn font-medium transition-colors duration-micro ease-out disabled:opacity-50', {
   variants: {
     variant: {
-      primary: 'bg-brand-primary text-white',
-      accent: 'bg-brand-accent text-slate-900',
-      ghost: 'bg-transparent text-text hover:bg-black/5 dark:hover:bg-white/5',
-      outline: 'border border-border bg-surface text-text',
-      danger: 'bg-expense text-white',
+      primary: 'btn-theme font-semibold',
+      accent: 'btn-theme font-semibold',
+      ghost: 'bg-transparent text-text hover:bg-field',
+      outline: 'btn-theme-outline',
+      danger: 'bg-expense text-on-fill',
     },
     size: { sm: 'h-9 px-3 text-sm', md: 'h-11 px-4', lg: 'h-12 px-5 text-base', icon: 'h-10 w-10' },
   },

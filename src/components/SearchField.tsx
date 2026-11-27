@@ -11,7 +11,7 @@ export function SearchField({ value, onChange, placeholder }: { value: string; o
   const tr = reduced ? INSTANT : { duration: DURATION.micro, ease: EASE.out };
   return (
     <motion.label
-      className="flex h-12 items-center gap-2 rounded-btn bg-surface px-3"
+      className="flex h-12 items-center gap-2 rounded-btn bg-field px-3"
       initial={false}
       animate={{ boxShadow: focused ? 'inset 0 0 0 2px var(--brand-primary)' : 'inset 0 0 0 1px var(--border)' }}
       transition={tr}

@@ -44,7 +44,7 @@ export function PageTransition({ children, direction, exitScale = false }: PageT
   if (reduced) return <div className="absolute inset-0 overflow-y-auto">{children}</div>;
   return (
     <motion.div
-      className="absolute inset-0 overflow-y-auto bg-bg will-change-transform"
+      className="absolute inset-0 overflow-y-auto will-change-transform"
       custom={direction}
       variants={exitScale && direction === 'sibling' ? { ...variants, exit: { opacity: 0, scale: 0.98, transition: tr } } : variants}
       initial="initial"

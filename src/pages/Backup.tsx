@@ -138,7 +138,7 @@ export default function Backup() {
               <Dialog.Content asChild forceMount aria-describedby={undefined}>
                 {/* Preview scales in from 0.92 — a "look before you leap" moment, deliberately calm. */}
                 <motion.div
-                  className="fixed left-1/2 top-1/2 z-50 w-[min(92vw,420px)] -translate-x-1/2 -translate-y-1/2 rounded-card bg-surface p-5 shadow-soft"
+                  className="fixed left-1/2 top-1/2 z-50 w-[min(92vw,420px)] -translate-x-1/2 -translate-y-1/2 glass glass-solid rounded-card p-5"
                   initial={reduced ? false : { opacity: 0, scale: 0.92 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.96 }}

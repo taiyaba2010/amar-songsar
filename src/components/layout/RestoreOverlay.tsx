@@ -11,7 +11,7 @@ export function RestoreOverlay() {
     <AnimatePresence>
       {show && (
         <motion.div
-          className="fixed inset-0 z-[80] flex flex-col items-center justify-center gap-3 bg-bg"
+          className="fixed inset-0 z-[80] flex flex-col items-center justify-center gap-3 aura"
           initial={{ opacity: reduced ? 1 : 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

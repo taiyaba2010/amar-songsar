@@ -29,9 +29,9 @@ function TypeToggle({ value, onChange }: { value: TxType; onChange: (v: TxType) 
   const { t } = useTranslation();
   const reduced = useReducedMotion();
   return (
-    <div className="relative grid grid-cols-2 rounded-btn bg-bg p-1">
+    <div className="relative grid grid-cols-2 rounded-btn bg-field p-1">
       {(['expense', 'income'] as const).map((k) => (
-        <button key={k} type="button" onClick={() => onChange(k)} className={`relative z-10 h-10 rounded-[10px] text-sm font-medium ${value === k ? 'text-white' : 'text-muted'}`}>
+        <button key={k} type="button" onClick={() => onChange(k)} className={`relative z-10 h-10 rounded-[10px] text-sm font-medium ${value === k ? 'text-on-fill' : 'text-muted'}`}>
           {value === k && (
             // Sliding pill (220ms) + emerald↔rose crossfade: the color *is* the type.
             <motion.span
@@ -140,9 +140,9 @@ function AddTransactionForm() {
         <StaggerList key={type} stagger={STAGGER.chips} className="flex flex-wrap gap-2">
           {visibleCats.map((c) => (
             <StaggerItem key={c.id} y={6} duration={DURATION.micro}>
-              <Chip selected={c.id === categoryId} onClick={() => setCategoryId(c.id)} color={c.color} popScale={1.1}>
+              <Chip selected={c.id === categoryId} onClick={() => setCategoryId(c.id)} color={c.color} popScale={1.1} dot={false}>
                 <span className="-ml-1 scale-75">
-                  <CategoryIcon name={c.icon} color={c.id === categoryId ? '#FFFFFF' : c.color} size={16} />
+                  <CategoryIcon name={c.icon} color={c.color} size={16} />
                 </span>
                 {label(c)}
               </Chip>
@@ -154,11 +154,11 @@ function AddTransactionForm() {
       <div className="grid grid-cols-2 gap-3">
         <label className="block">
           <span className="mb-1 block text-sm text-muted">{t('add.date')}</span>
-          <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="num h-11 w-full rounded-btn border border-border bg-bg px-3" />
+          <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="num h-11 w-full rounded-btn border border-border bg-field px-3" />
         </label>
         <label className="block">
           <span className="mb-1 block text-sm text-muted">{t('add.note')}</span>
-          <input value={note} onChange={(e) => setNote(e.target.value)} placeholder={t('add.notePlaceholder')} className="h-11 w-full rounded-btn border border-border bg-bg px-3" maxLength={120} />
+          <input value={note} onChange={(e) => setNote(e.target.value)} placeholder={t('add.notePlaceholder')} className="h-11 w-full rounded-btn border border-border bg-field px-3" maxLength={120} />
         </label>
       </div>
 

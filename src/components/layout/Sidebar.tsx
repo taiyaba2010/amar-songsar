@@ -11,7 +11,7 @@ export function Sidebar() {
   const { pathname } = useLocation();
   const items = [...NAV_ITEMS, { to: '/backup', labelKey: 'nav.backup', icon: HardDriveDownload }];
   return (
-    <aside className="hidden w-64 shrink-0 flex-col gap-6 border-r border-border bg-surface p-5 md:flex">
+    <aside className="hidden w-64 shrink-0 flex-col gap-6 border-r border-border glass-blur bg-[color-mix(in_srgb,var(--bg)_45%,transparent)] p-5 md:flex">
       <div className="flex items-center gap-3">
         <Logo height={56} />
       </div>
