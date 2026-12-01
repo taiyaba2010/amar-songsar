@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Check, Minus, NotebookPen, Plus } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ExprKeys, ExprResultRow, useAmountExpr } from '@/components/AmountExpr';
 import { MorphButton, type MorphState } from '@/components/motion';
 import { BottomSheet } from '@/components/ui/BottomSheet';
 import { CategoryIcon } from '@/components/ui/CategoryIcon';
@@ -20,15 +21,6 @@ import { useUI } from '@/stores/ui';
 type Mode = 'add' | 'subtract';
 
 const QUICK = [50, 100, 200, 500, 1000];
-
-/** Same rules as the add/edit form: Bengali or English digits, max 2 decimals. */
-const sanitize = (raw: string): string => {
-  const ascii = raw.replace(/[০-৯]/g, (d) => String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
-  const cleaned = ascii.replace(/[^0-9.]/g, '');
-  const [int, ...rest] = cleaned.split('.');
-  const dec = rest.join('').slice(0, 2);
-  return (int.replace(/^0+(?=\d)/, '').slice(0, 10) || (cleaned.startsWith('.') ? '0' : '')) + (cleaned.includes('.') ? `.${dec}` : '');
-};
 
 const round2 = (n: number): number => Math.round(n * 100) / 100;
 
@@ -50,20 +42,22 @@ function AdjustForm({ initial }: { initial: Transaction }) {
   const cat = cats.get(tx.categoryId);
 
   const [mode, setMode] = useState<Mode>('add');
-  const [amount, setAmount] = useState('');
+  // Accepts sums like ১০০+২০০ too; only the evaluated total is used.
+  const expr = useAmountExpr('');
   const [reason, setReason] = useState('');
   const [state, setState] = useState<MorphState>('idle');
 
-  const value = Number(amount) || 0;
+  const value = expr.value;
   const delta = mode === 'add' ? value : -value;
   const next = round2(tx.amount + delta);
   const negative = next < 0;
   const sign = mode === 'add' ? '+' : '−';
   const num = (n: number): string => money(n, false);
 
-  const bump = (n: number): void => setAmount(sanitize(String(round2(value + n))));
+  const bump = (n: number): void => expr.setText(String(round2(value + n)));
 
   const save = async (): Promise<void> => {
+    if (expr.blocked) return pushToast({ kind: 'error', message: t(expr.result.kind === 'invalid' ? 'calc.invalid' : 'calc.nonPositive') });
     if (value <= 0) return pushToast({ kind: 'error', message: t('adjust.amountRequired') });
     if (negative) return pushToast({ kind: 'error', message: t('adjust.negative') });
     setState('loading');
@@ -133,16 +127,17 @@ function AdjustForm({ initial }: { initial: Transaction }) {
         <span className="text-2xl font-bold text-brand-primary">৳</span>
         <input
           autoFocus
-          inputMode="decimal"
-          autoComplete="off"
-          value={digits(amount)}
-          onChange={(e) => setAmount(sanitize(e.target.value))}
+          ref={expr.inputRef}
+          {...expr.inputProps}
           placeholder={digits('0')}
-          className="num min-w-0 flex-1 bg-transparent text-4xl font-bold text-text outline-none placeholder:text-muted/50"
+          className={`num min-w-0 flex-1 bg-transparent font-bold text-text outline-none placeholder:text-muted/50 ${expr.text.length <= 8 ? 'text-4xl' : expr.text.length <= 14 ? 'text-2xl' : 'text-xl'}`}
           aria-label={t('adjust.amount')}
         />
         <span className="shrink-0 text-sm text-muted">{t(mode === 'add' ? 'adjust.willAdd' : 'adjust.willSubtract')}</span>
       </label>
+
+      <ExprResultRow expr={expr} className="-mt-1" />
+      <ExprKeys expr={expr} />
 
       {/* Quick chips: tapping adds to the input */}
       <div className="flex flex-wrap gap-2">
@@ -177,7 +172,7 @@ function AdjustForm({ initial }: { initial: Transaction }) {
       </div>
       {negative && <div className="-mt-2 text-sm font-medium text-expense" role="alert">{t('adjust.negative')}</div>}
 
-      <MorphButton type="submit" state={state} onClick={() => undefined} className="h-14 text-lg" disabled={negative}>
+      <MorphButton type="submit" state={state} onClick={() => undefined} disabled={negative || expr.blocked} className={`h-14 text-lg${expr.blocked ? ' opacity-50' : ''}`}>
         <span className="inline-flex items-center gap-2">
           <Check size={20} /> {t('adjust.save')}
         </span>

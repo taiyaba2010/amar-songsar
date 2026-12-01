@@ -2,7 +2,7 @@ import { db, getSettings } from '@/db/schema';
 import type { Adjustment, Transaction } from '@/db/types';
 import { BACKUP_APP_ID, BACKUP_FORMAT_VERSION, canonicalJSON, sha256Hex, type BackupFile, type BackupPayload } from './format';
 
-export const APP_VERSION = '1.1.1';
+export const APP_VERSION = '1.1.2';
 
 export async function buildBackup(): Promise<BackupFile> {
   const [transactions, categories, settings] = await Promise.all([db.transactions.toArray(), db.categories.toArray(), getSettings()]);

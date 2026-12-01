@@ -218,5 +218,15 @@
     "negative": "The total can't go below 0",
     "saved": "Amount updated",
     "notFound": "Transaction not found"
+  },
+  "calc": {
+    "total": "Total",
+    "invalid": "That sum isn't valid — try 100+200",
+    "nonPositive": "Total must be more than 0",
+    "saveTotal": "✓ Save {{amount}}",
+    "plus": "Plus",
+    "minus": "Minus",
+    "backspace": "Delete last character",
+    "clear": "Clear"
   }
 }

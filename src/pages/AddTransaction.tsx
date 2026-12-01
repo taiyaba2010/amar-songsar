@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MorphButton, RollingDigits, StaggerItem, StaggerList, type MorphState } from '@/components/motion';
+import { ExprKeys, ExprResultRow, useAmountExpr, useTotalFormat } from '@/components/AmountExpr';
+import { MorphButton, StaggerItem, StaggerList, type MorphState } from '@/components/motion';
 import { BottomSheet } from '@/components/ui/BottomSheet';
 import { CategoryIcon } from '@/components/ui/CategoryIcon';
 import { Chip } from '@/components/ui/Chip';
@@ -10,20 +11,13 @@ import type { TxType } from '@/db/types';
 import { useCategoryLabel } from '@/hooks/useCategoryLabel';
 import { useLang } from '@/hooks/useLang';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { amountToText } from '@/lib/amountExpr';
 import { todayISO } from '@/lib/format';
 import { DURATION, EASE, INSTANT, STAGGER } from '@/lib/motion';
 import { sleep } from '@/lib/utils';
 import { useCategories } from '@/stores/data';
 import { useSettings } from '@/stores/settings';
 import { useUI } from '@/stores/ui';
-
-const sanitize = (raw: string): string => {
-  const ascii = raw.replace(/[০-৯]/g, (d) => String('০১২৩৪৫৬৭৮৯'.indexOf(d)));
-  const cleaned = ascii.replace(/[^0-9.]/g, '');
-  const [int, ...rest] = cleaned.split('.');
-  const dec = rest.join('').slice(0, 2);
-  return (int.replace(/^0+(?=\d)/, '').slice(0, 10) || (cleaned.startsWith('.') ? '0' : '')) + (cleaned.includes('.') ? `.${dec}` : '');
-};
 
 function TypeToggle({ value, onChange }: { value: TxType; onChange: (v: TxType) => void }) {
   const { t } = useTranslation();
@@ -52,17 +46,19 @@ function TypeToggle({ value, onChange }: { value: TxType; onChange: (v: TxType) 
 function AddTransactionForm() {
   const { t } = useTranslation();
   const reduced = useReducedMotion();
-  const { lang, digits } = useLang();
+  const { digits } = useLang();
+  const fmtTotal = useTotalFormat();
   const label = useCategoryLabel();
   const editing = useUI((s) => s.editing);
   const closeSheet = useUI((s) => s.closeSheet);
   const pushToast = useUI((s) => s.pushToast);
   const currency = useSettings((s) => s.settings.currency);
   const categories = useCategories();
-  const inputRef = useRef<HTMLInputElement>(null);
 
   const [type, setType] = useState<TxType>(editing?.type ?? 'expense');
-  const [amount, setAmount] = useState<string>(editing ? String(editing.amount) : '');
+  // The field may hold a sum like "100+200+300"; only the evaluated total is ever saved.
+  const expr = useAmountExpr(editing ? amountToText(editing.amount) : '');
+  const inputRef = expr.inputRef;
   const [categoryId, setCategoryId] = useState<string>(editing?.categoryId ?? '');
   const [date, setDate] = useState<string>(editing?.date ?? todayISO());
   const [note, setNote] = useState<string>(editing?.note ?? '');
@@ -83,7 +79,8 @@ function AddTransactionForm() {
   }, [reduced]);
 
   const save = async (): Promise<void> => {
-    const value = Number(amount);
+    if (expr.blocked) return pushToast({ kind: 'error', message: t(expr.result.kind === 'invalid' ? 'calc.invalid' : 'calc.nonPositive') });
+    const value = expr.value;
     if (!value || value <= 0) return pushToast({ kind: 'error', message: t('add.amountRequired') });
     if (!categoryId) return pushToast({ kind: 'error', message: t('add.categoryRequired') });
     setState('loading');
@@ -99,7 +96,8 @@ function AddTransactionForm() {
     }
   };
 
-  const display = amount === '' ? '0' : amount;
+  const len = expr.text.length;
+  const sizeClass = len <= 9 ? 'text-4xl' : len <= 15 ? 'text-3xl' : 'text-2xl';
   const color = type === 'income' ? 'text-income' : 'text-expense';
 
   return (
@@ -112,28 +110,27 @@ function AddTransactionForm() {
     >
       <TypeToggle value={type} onChange={setType} />
 
-      {/* HERO: the amount. Mounts with a springy scale, then each keystroke rolls like a mechanical counter. */}
-      <motion.label
-        className="relative flex h-20 cursor-text items-center justify-center"
-        initial={reduced ? false : { scale: 0.85, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={reduced ? INSTANT : { duration: DURATION.hero, ease: EASE.spring, delay: 0.12 }}
-      >
-        <span className="sr-only">{t('add.amount')}</span>
-        <span className={`flex items-baseline gap-2 text-5xl font-bold ${color}`}>
-          <span className="text-2xl text-muted">{currency}</span>
-          <RollingDigits text={lang === 'bn' ? digits(display) : display} />
-        </span>
-        <input
-          ref={inputRef}
-          inputMode="decimal"
-          autoComplete="off"
-          value={amount}
-          onChange={(e) => setAmount(sanitize(e.target.value))}
-          className="absolute inset-0 h-full w-full cursor-text opacity-0"
-          aria-label={t('add.amount')}
-        />
-      </motion.label>
+      {/* HERO: the amount. Mounts with a springy scale. Accepts sums like ১০০+২০০+৩০০. */}
+      <div>
+        <motion.label
+          className="flex h-20 cursor-text items-center gap-2 rounded-card border-2 px-4"
+          style={{ borderColor: expr.blocked ? 'color-mix(in srgb, var(--expense) 70%, transparent)' : 'color-mix(in srgb, var(--accent-2) 70%, transparent)', background: 'color-mix(in srgb, var(--bg) 55%, transparent)' }}
+          initial={reduced ? false : { scale: 0.85, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={reduced ? INSTANT : { duration: DURATION.hero, ease: EASE.spring, delay: 0.12 }}
+        >
+          <span className={`shrink-0 text-2xl font-bold ${color}`}>{currency}</span>
+          <input
+            ref={inputRef}
+            {...expr.inputProps}
+            placeholder={digits('0')}
+            className={`num min-w-0 flex-1 bg-transparent font-bold tracking-wide outline-none placeholder:text-muted/50 ${color} ${sizeClass}`}
+            aria-label={t('add.amount')}
+          />
+        </motion.label>
+        <ExprResultRow expr={expr} className="mt-3" />
+        <ExprKeys expr={expr} className="mt-3" />
+      </div>
 
       <div>
         <div className="mb-2 text-sm text-muted">{t('add.category')}</div>
@@ -162,8 +159,8 @@ function AddTransactionForm() {
         </label>
       </div>
 
-      <MorphButton type="submit" state={state} onClick={() => undefined}>
-        {t('common.save')}
+      <MorphButton type="submit" state={state} onClick={() => undefined} disabled={expr.blocked} className={expr.blocked ? 'opacity-50' : undefined}>
+        {expr.result.kind === 'ok' ? t('calc.saveTotal', { amount: fmtTotal(expr.value) }) : t('common.save')}
       </MorphButton>
     </form>
   );
