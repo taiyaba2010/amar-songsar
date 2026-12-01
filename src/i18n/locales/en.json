@@ -198,5 +198,25 @@
     "checking": "Checking…",
     "upToDate": "You're on the latest version",
     "checkFailed": "Couldn't check — check the internet"
+  },
+  "adjust": {
+    "action": "Add / subtract amount",
+    "new": "New",
+    "title": "Add / subtract amount",
+    "current": "Current amount",
+    "add": "Add",
+    "subtract": "Subtract",
+    "amount": "Amount to add or subtract",
+    "willAdd": "will be added",
+    "willSubtract": "will be subtracted",
+    "reason": "Reason (optional)",
+    "reasonPlaceholder": "e.g. bought more vegetables later",
+    "newTotal": "New total",
+    "save": "Save",
+    "history": "Previous changes",
+    "amountRequired": "Enter an amount greater than 0",
+    "negative": "The total can't go below 0",
+    "saved": "Amount updated",
+    "notFound": "Transaction not found"
   }
 }

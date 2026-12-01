@@ -16,6 +16,11 @@ interface UIState {
   openActions: (tx: Transaction) => void;
   closeActions: () => void;
 
+  /** Transaction whose "add / subtract amount" sheet is open. */
+  adjustTx: Transaction | null;
+  openAdjust: (tx: Transaction) => void;
+  closeAdjust: () => void;
+
   toasts: Toast[];
   pushToast: (t: Omit<Toast, 'id' | 'durationMs'> & { durationMs?: number }) => void;
   dismissToast: (id: number) => void;
@@ -38,6 +43,10 @@ export const useUI = create<UIState>((set, get) => ({
   actionTx: null,
   openActions: (tx) => set({ actionTx: tx }),
   closeActions: () => set({ actionTx: null }),
+
+  adjustTx: null,
+  openAdjust: (tx) => set({ adjustTx: tx }),
+  closeAdjust: () => set({ adjustTx: null }),
 
   toasts: [],
   pushToast: (t) => {

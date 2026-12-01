@@ -1,5 +1,14 @@
 export type TxType = 'income' | 'expense';
 
+/** One "add / subtract" change made to a transaction's amount after it was entered. */
+export interface Adjustment {
+  at: number; // epoch ms
+  delta: number; // positive = added, negative = subtracted
+  note?: string;
+  before: number;
+  after: number;
+}
+
 export interface Transaction {
   id: string;
   type: TxType;
@@ -9,6 +18,8 @@ export interface Transaction {
   note: string;
   createdAt: number;
   updatedAt: number;
+  /** Optional, not indexed (no Dexie migration needed). Oldest first. */
+  adjustments?: Adjustment[];
 }
 
 export interface Category {

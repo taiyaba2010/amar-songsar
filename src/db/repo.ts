@@ -25,6 +25,27 @@ export async function deleteTransaction(id: string): Promise<Transaction | undef
   return tx;
 }
 
+export type AdjustResult = { ok: true; tx: Transaction } | { ok: false; error: 'notFound' | 'invalid' | 'negative' };
+
+/** Add (delta > 0) or subtract (delta < 0) from a transaction's amount, keeping a history entry. */
+export async function adjustTransactionAmount(id: string, delta: number, note?: string): Promise<AdjustResult> {
+  if (!Number.isFinite(delta) || delta === 0) return { ok: false, error: 'invalid' };
+  const result = await db.transaction('rw', db.transactions, async (): Promise<AdjustResult> => {
+    const tx = await db.transactions.get(id);
+    if (!tx) return { ok: false, error: 'notFound' };
+    const before = tx.amount;
+    const after = Math.round((before + delta) * 100) / 100;
+    if (after < 0) return { ok: false, error: 'negative' };
+    const now = Date.now();
+    const entry = { at: now, delta: Math.round(delta * 100) / 100, before, after, ...(note?.trim() ? { note: note.trim().slice(0, 120) } : {}) };
+    const adjustments = [...(Array.isArray(tx.adjustments) ? tx.adjustments : []), entry];
+    await db.transactions.update(id, { amount: after, updatedAt: now, adjustments });
+    return { ok: true, tx: { ...tx, amount: after, updatedAt: now, adjustments } };
+  });
+  if (result.ok) void maybeAutoBackup(true);
+  return result;
+}
+
 /** Used by the Undo snackbar. */
 export async function restoreTransaction(tx: Transaction): Promise<void> {
   await db.transactions.put(tx);

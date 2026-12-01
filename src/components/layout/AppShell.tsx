@@ -2,6 +2,7 @@ import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { AddTransactionSheet } from '@/pages/AddTransaction';
 import { TxActionsSheet } from '@/components/TxActionsSheet';
+import { AdjustAmountSheet } from '@/components/AdjustAmountSheet';
 import { Toaster } from '@/components/ui/Toaster';
 import { UpdateDialog } from '@/components/UpdateDialog';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
@@ -38,6 +39,7 @@ export function AppShell() {
       <AnimatePresence>{splash && <Splash key="splash" />}</AnimatePresence>
       <AddTransactionSheet />
       <TxActionsSheet />
+      <AdjustAmountSheet />
       <Toaster />
       <RestoreOverlay />
       <UpdateDialog />
